@@ -1,0 +1,24 @@
+{
+  "name": "gathered-type-mcp",
+  "version": "1.0.0",
+  "description": "Read-only Model Context Protocol tools for Gathered Type publishing apps",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": "./src/server.mjs",
+  "bin": {
+    "gathered-type-mcp": "./stdio.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "guides:check": "node scripts/refresh.mjs",
+    "guides:update": "node scripts/refresh.mjs --write"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,25 @@
+name: Verify MCP
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - name: Verify the six reviewed revisions
+        run: npm run guides:check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

@@ -1,0 +1,116 @@
+{
+  "blog": {
+    "revision": "ca62001e589cc4d630975a8302c4aa2ef4c681ab",
+    "prerequisites": [
+      "Node.js 24.22.3",
+      "Docker Compose v2",
+      "pnpm 10.32.1"
+    ],
+    "firstStart": "node setup.mjs start --locale=en",
+    "files": {
+      "AGENTS.md": "5f163672532729670cac8c282d610569454bc75e",
+      "setup/README.md": "661a5edb629da62b4eff5633479afdf7acc426a5",
+      "README.md": "2093ad4308c7f0135b905ef2acf1e10e62b4eecd",
+      "setup.mjs": "2ae4797572ce0219eb1d7313fddf684c977b2bea",
+      "setup/runner.mjs": "c153be2cb83e324dd771cd7f3976fb02aca3b25b",
+      "docs/reader-themes.md": "ef6f09cc41816f70e4169cc74c7d16272d2db969",
+      "docs/localization.md": "b731db916333c0120b204b5c26cd08c880275285",
+      "src/globals/SiteSettings.ts": "8476abfa54ed38ca15ef20896d50d49397942318"
+    }
+  },
+  "shop": {
+    "revision": "ddc0d2ef094ed30caba023d920865a89fb0acbc8",
+    "prerequisites": [
+      "Node.js 24.22.3",
+      "Docker Compose v2",
+      "pnpm 10.34.9"
+    ],
+    "firstStart": "node setup.mjs start --email=owner@example.org --locale=en",
+    "files": {
+      "AGENTS.md": "fc195bd2b487ca462008ef100bf0ff66fd233439",
+      "setup/README.md": "9c84c9f7154948d40f05a5753a65732e637c8400",
+      "README.md": "31b889cb35c796d6bfeecbdf526ba381cd2c00d8",
+      "setup.mjs": "fc8d71dc94a59f4d5f1082bd0ba67700e04a0f6c",
+      "setup/runner.mjs": "c153be2cb83e324dd771cd7f3976fb02aca3b25b",
+      "docs/languages.md": "4d9aa8705537b827c45ede31fe5f757a567fdc1c",
+      "src/server/storefront-localization.ts": "0eae63b3a29e1a2a68b7c8523991f21acdff48b6"
+    }
+  },
+  "marketing": {
+    "revision": "c463bfdd470718955cf3fc586b7397af5d658803",
+    "prerequisites": [
+      "Node.js 24.22.3",
+      "Docker Compose v2",
+      "Python 3.12 or later"
+    ],
+    "firstStart": "node setup.mjs start --name=\"Sample Press\"",
+    "files": {
+      "AGENTS.md": "684bc1a6bde87df29e889c5b19f75d372c12e1b6",
+      "setup/README.md": "61708090f6ed0d4ef622c535f8fe5661f3604146",
+      "README.md": "7c314aa3e747591edc1c473f9d656e9b2baddbbb",
+      "setup.mjs": "c16ea0afed56d0d35cbfeeb1db318d8e6616855f",
+      "setup/runner.mjs": "c153be2cb83e324dd771cd7f3976fb02aca3b25b",
+      "docs/localization.md": "1fd0d1d9da1cede685a562a248adb4753d1a31cf",
+      "page-studio/public/book-pages.mjs": "9549080149b2e00d661023f57bf87efeff2cbd40",
+      "page-studio/public/studio-language.mjs": "689512b0aaaf21bea6d2d6da8b4c6d4e3fa0bf67"
+    }
+  },
+  "insights": {
+    "revision": "ba7b3f3b2da9a19330fd1f09bb0676fcad7626c0",
+    "prerequisites": [
+      "Node.js 24.22.3",
+      "Docker Compose v2",
+      "pnpm 10.32.1"
+    ],
+    "firstStart": "node setup.mjs start --email=owner@example.org --name=\"Sample Press\" --locale=en",
+    "files": {
+      "AGENTS.md": "29d233702278164ecf22d6fe5cb897882b9b1e8d",
+      "setup/README.md": "c81290053edc8b4fd7c0a1184385571208e5ba84",
+      "README.md": "63e4d0edd99d396ef2f16366005085eebde86118",
+      "setup.mjs": "5350d6c7c149baad1ae161afb8000f686d0e3616",
+      "setup/runner.mjs": "c153be2cb83e324dd771cd7f3976fb02aca3b25b",
+      "locales/README.md": "41fc9487a815af145c2ded0e5039565243a28f00",
+      "src/data/infographic.ts": "ae763e90dfb4733fa3dc93d99b01fa77f8c7298e",
+      "src/config/identity.ts": "8b72be10bbac8c6ed64ff3e5c3f70faf6412e3f9"
+    }
+  },
+  "daily-devotional": {
+    "revision": "616429f674181023154bd053594fc467da1ced6f",
+    "prerequisites": [
+      "Node.js 24.22.3",
+      "Docker Compose v2",
+      "npm and pnpm 10.32.1"
+    ],
+    "firstStart": "node setup.mjs start --timezone=Europe/Paris --locale=en",
+    "files": {
+      "AGENTS.md": "c2384c340cc9dc8ea993d848bf369870f574ba24",
+      "setup/README.md": "385f7f1c487b81a18be0138ac6b45df014214324",
+      "README.md": "ce782624dd7ae343524751b62c93e3459fc7a02a",
+      "setup.mjs": "4cb81e56f1de722c3bf695f92039b5220449fba7",
+      "setup/runner.mjs": "c153be2cb83e324dd771cd7f3976fb02aca3b25b",
+      "docs/daily-devotional-setup.md": "7743aef4222734603f28e994ea21250ad71af1ab",
+      "docs/localization.md": "bd35a02ac040a7fa6e3fe09d8f38ad815771ed63",
+      "web/lib/site-config.ts": "5b46cda8cedb0dd4bcb25034f862fec206ef5f71"
+    }
+  },
+  "sastra": {
+    "revision": "4b4fb7ea892a94b03fefcd402b1ff404f5bc8980",
+    "prerequisites": [
+      "Node.js 24.22.3",
+      "Docker Compose v2",
+      "access to the released container image"
+    ],
+    "firstStart": "node setup.mjs start --email=owner@example.org",
+    "files": {
+      "AGENTS.md": "2efd5b3b28500b25ed911af0b21daeb71d3f84c8",
+      "setup/README.md": "f1248167b2ace26b14c948223df673ada75058c9",
+      "README.md": "014e505ac82a4222e0258fc0f41405b10065105c",
+      "setup.mjs": "c3b6093c1cc2de254657dd15862451f6be20f0b0",
+      "setup/runner.mjs": "c153be2cb83e324dd771cd7f3976fb02aca3b25b",
+      "content/help/settings.md": "a2429d2906b89917b0ba8d57feb8601b62e8e4d7",
+      "content/help/projects.md": "7dd8aee05c51034688baecab044897a650e6b99e",
+      "content/help/tasks.md": "136494bad24fc7c0b3ee72fce8428983b79e7729",
+      "components/settings/workspace-settings-form.tsx": "3bd0345095b19c43b69501f1c3cb840b9e53f554"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+name: Check app changes
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency: check-app-guides
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Compare code, settings and launcher instructions
+        id: inspect
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/refresh.mjs --write | tee "$RUNNER_TEMP/report.md"
+        shell: bash
+      - name: Prepare review patch
+        id: patch
+        run: |
+          git diff -- src/references.json > "$RUNNER_TEMP/guides.patch"
+          if test -s "$RUNNER_TEMP/guides.patch"; then echo 'changed=true' >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/upload-artifact@v4
+        if: steps.patch.outputs.changed == 'true'
+        with:
+          name: guide-revisions
+          path: ${{ runner.temp }}/guides.patch
+      - name: Track one review across app updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAILED: ${{ steps.inspect.outcome }}
+          CHANGED: ${{ steps.patch.outputs.changed }}
+        run: |
+          title='Review Gathered Type app changes for MCP'
+          issue=$(gh issue list --state open --author 'app/github-actions' --search "in:title \"$title\"" --json number,title --jq '.[] | select(.title=="Review Gathered Type app changes for MCP") | .number' | head -1)
+          if [[ "$FAILED" == success && "$CHANGED" != true ]]; then
+            if [[ -n "$issue" ]]; then gh issue close "$issue"; fi
+            exit 0
+          fi
+          {
+            echo "Review the [latest run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID) and the changes below."
+            echo
+            cat "$RUNNER_TEMP/report.md"
+            echo
+            echo 'Run `npm run guides:update`, review the prose and examples, then run `npm test` and `npm run guides:check`. A failed source check needs investigation before updating references.'
+          } > "$RUNNER_TEMP/body.md"
+          if [[ -n "$issue" ]]; then
+            gh issue edit "$issue" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          fi
+          test "$FAILED" = success
