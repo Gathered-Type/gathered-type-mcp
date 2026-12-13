@@ -28,12 +28,12 @@ export const guides={
     docs:['README.md','docs/languages.md','src/server/storefront-localization.ts'],
   },
   marketing:{
-    preview:'Create the local Ghost owner. Upload outputs/gathered-type-source.zip under Design & branding. Keep mail in Mailpit and save a draft book page.',
-    appearance:'In Ghost Admin choose Create a landing page → Book page. Try Showcase with a sample title, a licensed cover and one edition. Review the layout as a draft before publishing.',
-    language:'Studio Home → Studio language is per browser. For a public signup use Form language or Edit signup details. Review existing consent text separately. Ghost has its own publication language.',
+    preview:'Open /admin/ and create the local owner account. Upload outputs/gathered-type-source.zip under Design & branding. Keep mail in Mailpit and save a draft book page.',
+    appearance:'In /admin/ choose Create a landing page → Book page. Try Showcase with a sample title, a licensed cover and one edition. Review the layout as a draft before publishing.',
+    language:'Studio Home → Studio language is per browser. For a public signup use Form language or Edit signup details. Review existing consent text separately. The publication language is a separate setting.',
     workflow:'Prepare a draft with a single edition and a link to the store. Preview the signup form and review destination, consent copy, and the confirmation message. Leave sending off.',
     check:'Preview on a narrow phone and check the cover, store destination, form language and event time zone. Use only a test inbox locally.',
-    issue:'For a layout mismatch, check the active Ghost theme and preview the saved draft. For a missing newsletter, distinguish Ghost bulk delivery through Mailgun from ordinary transactional email.',
+    issue:'For a layout mismatch, check the active publication theme and preview the saved draft. For a missing newsletter, check Mailgun or the optional Gathered Type SES Bridge. Transactional email uses separate SMTP settings.',
     docs:['README.md','docs/localization.md','page-studio/public/book-pages.mjs','page-studio/public/studio-language.mjs'],
   },
   insights:{

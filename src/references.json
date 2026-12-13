@@ -37,7 +37,7 @@
     }
   },
   "marketing": {
-    "revision": "c463bfdd470718955cf3fc586b7397af5d658803",
+    "revision": "f88ae4ca9e9bd297c1efb9cc5890bd23abd8522c",
     "prerequisites": [
       "Node.js 24.22.3",
       "Docker Compose v2",
@@ -46,11 +46,11 @@
     "firstStart": "node setup.mjs start --name=\"Sample Press\"",
     "files": {
       "AGENTS.md": "684bc1a6bde87df29e889c5b19f75d372c12e1b6",
-      "setup/README.md": "61708090f6ed0d4ef622c535f8fe5661f3604146",
-      "README.md": "7c314aa3e747591edc1c473f9d656e9b2baddbbb",
+      "setup/README.md": "fbd0483fa2eac7668b15c9b439c262bb64d8676d",
+      "README.md": "29cc4e5421e2c9f9ee4c5cdc13f785dd15887b7e",
       "setup.mjs": "c16ea0afed56d0d35cbfeeb1db318d8e6616855f",
       "setup/runner.mjs": "c153be2cb83e324dd771cd7f3976fb02aca3b25b",
-      "docs/localization.md": "1fd0d1d9da1cede685a562a248adb4753d1a31cf",
+      "docs/localization.md": "174f1bedd099ad510cd5ea416d51bbba57875d7b",
       "page-studio/public/book-pages.mjs": "9549080149b2e00d661023f57bf87efeff2cbd40",
       "page-studio/public/studio-language.mjs": "689512b0aaaf21bea6d2d6da8b4c6d4e3fa0bf67"
     }
